@@ -1,6 +1,6 @@
 # trackpadctl
 
-`trackpadctl` is an x64 Windows development build for an independent Magic Trackpad driver and CLI. The current build replays raw reports offline and can read Windows Plug and Play metadata. It runs without elevation, writes replay events to stdout or a file, and stores selected trackpad profiles under `%LOCALAPPDATA%\trackpadctl\profiles`. No driver package is included. The build has no live input or Windows mouse-settings write path.
+`trackpadctl` is an x64 Windows development build for an independent Magic Trackpad driver and CLI. It replays raw reports offline, reads Windows Plug and Play metadata, and passively observes input delivered by the existing driver. It runs without elevation and stores selected trackpad profiles under `%LOCALAPPDATA%\trackpadctl\profiles`. No driver package is included. The build has no input injection or Windows mouse-settings write path.
 
 ## Build and verify
 
@@ -13,7 +13,29 @@ Run from this directory in a Visual Studio x64 developer PowerShell with the MSV
 .\out\cli\trackpadctl.exe devices list --json
 ```
 
-`trackpadcore.dll` belongs next to `trackpadctl.exe`. The tests replay checked-in synthetic fixtures twice and compare exact bytes. They also cover malformed input, file output, PnP inventory on the current PC, and diagnostic report generation. The native tests cover signed coordinate boundaries, report splitting, disconnect cleanup, and drag-lock relocation. A trackpad is optional for this workflow.
+`trackpadcore.dll` belongs next to `trackpadctl.exe`. The tests replay checked-in synthetic fixtures twice and compare exact bytes. They also cover malformed input, file output, PnP inventory on the current PC, diagnostic report generation, and capture extraction from synthetic input. The native tests cover signed coordinate boundaries, report splitting, disconnect cleanup, and drag-lock relocation. A trackpad is optional for this workflow.
+
+## Capture a baseline on the test machine
+
+Copy the whole `out\cli` folder to the x64 Windows test machine. With the Magic Trackpad connected, open PowerShell in the copy and run the following commands. When two or more supported devices are present, pass the desired device instance ID from `devices list` with `--device`.
+
+```powershell
+.\trackpadctl.exe capture probe
+.\trackpadctl.exe capture record --seconds 30 --output bluetooth-gestures.ndjson
+```
+
+During the capture, use one-finger pointer motion, primary and secondary clicks or taps, two-finger vertical and horizontal scrolling, and click-and-drag. Pause briefly between gestures. Capture uses a single monotonic clock and ends at the requested time, when you press Ctrl+C, or when Windows reports removal of an observed collection. You can do a separate capture for removal mid-drag and start a new capture after reconnecting. Leave the existing driver in place.
+
+The probe shows which top-level input collections Windows associates with the selected device. The recorder matches Windows Raw Input handles through the device tree and writes selected-trackpad mouse data plus any digitizer-touchpad and vendor-defined HID reports delivered to user space. Each collection entry records whether its usage registered for observation and reports a Windows error code if registration failed. Mouse data includes movement, button transition flags, and signed wheel deltas in Windows units. The timestamps are when the recorder receives the events, and multiple reports in one Windows message share a timestamp. The output omits Windows device instance IDs and interface paths. Review raw vendor report contents before sharing them. [Windows Raw Input](https://learn.microsoft.com/en-us/windows/win32/inputdev/raw-input) · [Windows mouse data](https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-rawmouse)
+
+`appleReportCandidates` counts vendor HID reports that structurally match the replay decoder, including the expected report ID, length, and contact IDs. This check cannot establish their origin or rule out a transformed report. A filter such as `appletpp` may consume the original reports before Windows exposes them to applications. A capture with mouse events and zero Apple candidates still records the output side of the existing setup. It will require a separate capture at the Bluetooth transport to obtain the input side. Record which driver produced the reference output when comparing gesture behavior.
+
+```powershell
+.\trackpadctl.exe capture extract --file bluetooth-gestures.ndjson --output bluetooth-replay.ndjson
+.\trackpadctl.exe replay run --file bluetooth-replay.ndjson --output replayed-events.ndjson
+```
+
+Extraction accepts only replay-compatible Lightning and USB-C reports from a single vendor collection and preserves the recorded timer and removal events. When multiple collections match, use the numbered `--source` from the capture. Extraction reports an error and keeps the original recording if there are no compatible reports. Capture and replay write new files, so use a fresh output name for each attempt.
 
 ## Replay
 

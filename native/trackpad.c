@@ -56,6 +56,12 @@ int tp_decode(unsigned transport, const uint8_t *packet, size_t size, tp_frame *
     return 1;
 }
 
+TP_API int tp_is_replay_report(unsigned transport, const uint8_t *packet, size_t size)
+{
+    tp_frame frame;
+    return tp_decode(transport, packet, size, &frame);
+}
+
 static int bounded(int value, int limit)
 {
     if (value > limit)

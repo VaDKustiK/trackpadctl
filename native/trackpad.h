@@ -58,6 +58,7 @@ typedef struct {
 TP_API size_t tp_state_size(void);
 TP_API int tp_init(tp_state *state, unsigned transport, const tp_settings *settings);
 int tp_decode(unsigned transport, const uint8_t *packet, size_t size, tp_frame *frame);
+TP_API int tp_is_replay_report(unsigned transport, const uint8_t *packet, size_t size);
 TP_API int tp_feed(tp_state *state, uint64_t ms, const uint8_t *packet, size_t size,
                    uint8_t reports[TP_MAX_REPORTS * TP_REPORT_BYTES]);
 TP_API int tp_advance(tp_state *state, uint64_t ms, int disconnect,

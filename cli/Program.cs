@@ -6,7 +6,7 @@ try
     return Commands.Run(args);
 }
 catch (Exception error) when (error is CliError or IOException or UnauthorizedAccessException or JsonException or
-                              ArgumentException or DllNotFoundException or BadImageFormatException)
+                              ArgumentException or DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
 {
     Console.Error.WriteLine($"trackpadctl: {error.Message}");
     return 1;
@@ -36,6 +36,9 @@ namespace TrackpadCtl
                     diagnostics collect --output <report.json>
                     driver status
                     driver install | uninstall
+                    capture probe [--device <id>]
+                    capture record [--device <id>] --seconds <1-120> --output <capture.ndjson>
+                    capture extract --file <capture.ndjson> [--source <number>] --output <replay.ndjson>
                     replay run --file <trace.ndjson> [--profile <profile.json>] [--output <events.ndjson>]
 
                     Driver installation and removal are unavailable in this build.
@@ -127,6 +130,40 @@ namespace TrackpadCtl
                     string? output = options.Value("--output");
                     options.End();
                     Replay.Run(input, profile is null ? new Profile() : Profile.Load(profile), output);
+                    break;
+                }
+                case ("capture", "probe"):
+                {
+                    string? id = options.Value("--device");
+                    options.End();
+                    Print(Capture.Probe(id));
+                    break;
+                }
+                case ("capture", "record"):
+                {
+                    string? id = options.Value("--device");
+                    string seconds = options.Required("--seconds");
+                    string output = options.Required("--output");
+                    options.End();
+                    if (!uint.TryParse(seconds, out uint duration) || duration is < 1 or > 120)
+                        throw new CliError("Capture duration must be between 1 and 120 seconds.");
+                    Print(Capture.Record(id, duration, output));
+                    break;
+                }
+                case ("capture", "extract"):
+                {
+                    string input = options.Required("--file");
+                    string? source = options.Value("--source");
+                    string output = options.Required("--output");
+                    options.End();
+                    uint? selectedSource = null;
+                    if (source is not null)
+                    {
+                        if (!uint.TryParse(source, out uint index) || index == 0)
+                            throw new CliError("Capture source must be a positive integer.");
+                        selectedSource = index;
+                    }
+                    Print(Capture.Extract(input, selectedSource, output));
                     break;
                 }
                 default:
