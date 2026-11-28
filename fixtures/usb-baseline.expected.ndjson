@@ -1,0 +1,12 @@
+{"ms":10,"buttons":0,"dx":24,"dy":6,"vertical":0,"horizontal":0,"report":"0200180600000000"}
+{"ms":60,"buttons":1,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0201000000000000"}
+{"ms":60,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}
+{"ms":140,"buttons":2,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0202000000000000"}
+{"ms":140,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}
+{"ms":170,"buttons":4,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0204000000000000"}
+{"ms":170,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}
+{"ms":200,"buttons":2,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0202000000000000"}
+{"ms":210,"buttons":2,"dx":10,"dy":-5,"vertical":0,"horizontal":0,"report":"02020AFB00000000"}
+{"ms":230,"buttons":2,"dx":7,"dy":0,"vertical":0,"horizontal":0,"report":"0202070000000000"}
+{"ms":240,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}
+{"ms":320,"buttons":0,"dx":0,"dy":0,"vertical":-30,"horizontal":0,"report":"02000000E2FF0000"}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "drag.double-tap": "on",
+    "drag.three-finger": "middle",
+    "drag.lock-ms": "100"
+  }
+}

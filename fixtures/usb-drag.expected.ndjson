@@ -1,0 +1,9 @@
+{"ms":20,"buttons":1,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0201000000000000"}
+{"ms":20,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}
+{"ms":110,"buttons":1,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0201000000000000"}
+{"ms":110,"buttons":1,"dx":20,"dy":0,"vertical":0,"horizontal":0,"report":"0201140000000000"}
+{"ms":220,"buttons":1,"dx":6,"dy":0,"vertical":0,"horizontal":0,"report":"0201060000000000"}
+{"ms":330,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}
+{"ms":400,"buttons":4,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0204000000000000"}
+{"ms":410,"buttons":4,"dx":5,"dy":-2,"vertical":0,"horizontal":0,"report":"020405FE00000000"}
+{"ms":410,"buttons":0,"dx":0,"dy":0,"vertical":0,"horizontal":0,"report":"0200000000000000"}

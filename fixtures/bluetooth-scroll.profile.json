@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "scroll.horizontal": "on",
+    "scroll.horizontal-resolution": "detent",
+    "scroll.invert-horizontal": "on"
+  }
+}
